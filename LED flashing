@@ -1,0 +1,25 @@
+#include <reg51.h>
+
+void delay(void);
+
+void main(void)
+{
+    unsigned char i;
+    P2 = 0x00;
+
+    while(1)
+    {
+        P2 = 0x55;   // 0101 0101  LED pattern
+        delay();
+
+        P2 = 0xAA;   // 1010 1010  LED pattern
+        delay();
+    }
+}
+
+void delay(void)
+{
+    int i, j;
+    for (j = 0; j < 20; j++)
+        for (i = 0; i < 10000; i++);
+}
